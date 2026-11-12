@@ -1,0 +1,223 @@
+[
+  {
+    "id": "black-wide-jeans",
+    "name": "Black Wide Jeans",
+    "category": "Jeans",
+    "price": 105.95,
+    "description": "Inspired by 90s fashion, the Charlie jeans feature a mid-rise waist, wide legs, and a relaxed fit through the thighs. These loose-fitting jeans in black cotton-blend denim are enhanced with faded details for a bold look.",
+    "details": [
+      "Cotton-blend denim",
+      "Whiskers and faded effect at the front",
+      "Zip and button fastening",
+      "Five-pocket design"
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "name": "Black",
+        "swatch": "#2c2b30",
+        "sizes": [
+          {
+            "label": "XS",
+            "available": true
+          },
+          {
+            "label": "S",
+            "available": true
+          },
+          {
+            "label": "M",
+            "available": true
+          },
+          {
+            "label": "L",
+            "available": true
+          },
+          {
+            "label": "XL",
+            "available": true
+          },
+          {
+            "label": "XXL",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/vision/products/black-wide-jeans-black-front.png?v=mvvf1uh7",
+          "back": "/brands/vision/products/black-wide-jeans-black-back.png?v=mvvf1uh7"
+        }
+      }
+    ],
+    "badge": "New"
+  },
+  {
+    "id": "slim-hut-in-blended-manteco-wool",
+    "name": "Slim hut in blended Manteco wool",
+    "category": "Jacket",
+    "price": 150,
+    "description": "Crafted from premium Manteco wool, this coat combines traditional Italian craftsmanship with Tommy Hilfiger's iconic American style. This timeless pea coat in Italian Manteco wool features luxurious gold buttons and adds a nautical touch to cold-weather outfits.",
+    "details": [
+      "Wool blend",
+      "Gold buttons",
+      "Double-breasted closure",
+      "Notched lapels",
+      "Two welt pockets at the front",
+      "Tabs at the cuffs"
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "name": "Black",
+        "swatch": "#151519",
+        "sizes": [
+          {
+            "label": "XS",
+            "available": true
+          },
+          {
+            "label": "S",
+            "available": true
+          },
+          {
+            "label": "M",
+            "available": true
+          },
+          {
+            "label": "L",
+            "available": true
+          },
+          {
+            "label": "XL",
+            "available": true
+          },
+          {
+            "label": "XXL",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/vision/products/slim-hut-in-blended-manteco-wool-black-front.png?v=mvvf9j4j",
+          "back": "/brands/vision/products/slim-hut-in-blended-manteco-wool-black-back.png?v=mvvf9j4j"
+        }
+      }
+    ],
+    "badge": "New"
+  },
+  {
+    "id": "flaze-dress-with-belt",
+    "name": "FLAZE DRESS WITH BELT",
+    "category": "Dress",
+    "price": 179.99,
+    "description": "Mid-calf length dress in a slightly crinkled viscose blend. Features an open neckline with a concealed button placket, long sleeves with wide set-in cuffs, a tie belt at the waist, and a flared skirt with a curved front hem. Unlined.",
+    "details": [],
+    "colors": [
+      {
+        "id": "black",
+        "name": "Black",
+        "swatch": "#1f1513",
+        "sizes": [
+          {
+            "label": "XS",
+            "available": true
+          },
+          {
+            "label": "S",
+            "available": true
+          },
+          {
+            "label": "M",
+            "available": true
+          },
+          {
+            "label": "L",
+            "available": true
+          },
+          {
+            "label": "XL",
+            "available": true
+          },
+          {
+            "label": "XXL",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/vision/products/flaze-dress-with-belt-black-front.png?v=mvvfi1zq",
+          "back": "/brands/vision/products/flaze-dress-with-belt-black-back.png?v=mvvfi1zq"
+        }
+      }
+    ],
+    "badge": "New"
+  },
+  {
+    "id": "patent-leather-sandals-with-a-back-strap-and-buckles",
+    "name": "Patent leather sandals with a back strap and buckles",
+    "category": "High Heels",
+    "price": 160,
+    "description": "Classic style meets the contemporary spirit of Miu Miu in these patent leather slingbacks. Creating an elegant contrast, the buckles add a touch of irreverence and give the style a strong personality.",
+    "details": [
+      "Upper with metal buckles",
+      "screen-printed logo",
+      "leather sole and rubber-tipped heel"
+    ],
+    "colors": [
+      {
+        "id": "charcoal",
+        "name": "Charcoal",
+        "swatch": "#353337",
+        "sizes": [
+          {
+            "label": "36",
+            "available": true
+          },
+          {
+            "label": "37",
+            "available": true
+          },
+          {
+            "label": "38",
+            "available": true
+          },
+          {
+            "label": "39",
+            "available": true
+          },
+          {
+            "label": "40",
+            "available": true
+          },
+          {
+            "label": "41",
+            "available": true
+          },
+          {
+            "label": "42",
+            "available": true
+          },
+          {
+            "label": "43",
+            "available": true
+          },
+          {
+            "label": "44",
+            "available": true
+          },
+          {
+            "label": "45",
+            "available": true
+          },
+          {
+            "label": "46",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/vision/products/patent-leather-sandals-with-a-back-strap-and-buckles-charcoal-front.png?v=mvvfp9p3",
+          "back": "/brands/vision/products/patent-leather-sandals-with-a-back-strap-and-buckles-charcoal-back.png?v=mvvfp9p3"
+        }
+      }
+    ],
+    "badge": "New",
+    "kind": "footwear"
+  }
+]

@@ -1,19 +1,19 @@
 {
   "id": "offcut",
   "name": "OFFCUT",
-  "description": "OFFCUT is an independent garment studio making heavyweight essentials in small, numbered runs.",
+  "description": "MADE TO BE WORN AGAIN AND AGAIN.",
   "locale": "en-GB",
-  "currency": "TND",
+  "currency": "EUR",
   "logo": {
     "text": "OFFCUT",
-    "image": "/brands/offcut/logo.svg",
-    "aspectRatio": 2.8297,
+    "image": "/brands/offcut/logo.svg?v=mw9vvjdy",
+    "aspectRatio": 1.8188,
     "mark": {
-      "image": "/brands/offcut/mark.svg",
-      "aspectRatio": 0.5678
+      "image": "/brands/offcut/mark.svg?v=mw9w1npi",
+      "aspectRatio": 0.5642
     }
   },
-  "favicon": "/brands/offcut/icon.svg?v=mvv78tb4",
+  "favicon": "/brands/offcut/icon.svg?v=mw9w1npi",
   "colors": {
     "background": "#F7F7F5",
     "surface": "#E9E9E6",
@@ -23,11 +23,11 @@
     "onInk": "#F7F7F5"
   },
   "typography": {
-    "display": "archivo",
-    "body": "inter-tight",
-    "mono": "jetbrains-mono",
-    "displayStretch": "72%",
-    "displayWeight": 800
+    "display": "space-grotesk",
+    "body": "inter",
+    "mono": "dm-mono",
+    "displayStretch": "100%",
+    "displayWeight": 700
   },
   "nav": [
     {
@@ -55,10 +55,6 @@
           {
             "label": "Categories",
             "href": "#categories"
-          },
-          {
-            "label": "Gift card",
-            "href": "#"
           }
         ]
       },
@@ -71,10 +67,6 @@
           },
           {
             "label": "Returns",
-            "href": "#"
-          },
-          {
-            "label": "Size guide",
             "href": "#"
           },
           {

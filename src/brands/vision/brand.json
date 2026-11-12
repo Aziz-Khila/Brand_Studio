@@ -1,0 +1,76 @@
+{
+  "id": "vision",
+  "name": "Vision",
+  "description": "Vision makes considered pieces in small runs.",
+  "locale": "en-GB",
+  "currency": "USD",
+  "freeShippingThreshold": 150,
+  "logo": {
+    "text": "VISION"
+  },
+  "colors": {
+    "background": "#F4E9E7",
+    "surface": "#E8D4D0",
+    "ink": "#2B1B1E",
+    "muted": "#7D6266",
+    "accent": "#C0606F",
+    "onInk": "#F4E9E7"
+  },
+  "typography": {
+    "display": "playfair-display",
+    "body": "playfair-display",
+    "mono": "playfair-display",
+    "displayStretch": "100%",
+    "displayWeight": 700
+  },
+  "nav": [
+    {
+      "label": "Collection",
+      "href": "#collection"
+    },
+    {
+      "label": "Manifesto",
+      "href": "#manifesto"
+    },
+    {
+      "label": "Categories",
+      "href": "#categories"
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": "Shop",
+        "links": [
+          {
+            "label": "Collection",
+            "href": "#collection"
+          },
+          {
+            "label": "Categories",
+            "href": "#categories"
+          }
+        ]
+      },
+      {
+        "title": "Help",
+        "links": [
+          {
+            "label": "Shipping",
+            "href": "#"
+          },
+          {
+            "label": "Returns",
+            "href": "#"
+          },
+          {
+            "label": "Contact",
+            "href": "#"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {},
+  "favicon": "/brands/vision/icon.svg?v=mvveiy6m"
+}

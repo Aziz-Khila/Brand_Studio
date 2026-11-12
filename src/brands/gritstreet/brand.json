@@ -1,0 +1,84 @@
+{
+  "id": "gritstreet",
+  "name": "GRITSTREET",
+  "description": "GRITSTREET makes considered pieces in small runs. Heavyweight cotton, oversized fits, worn with confidence and purpose.",
+  "locale": "fr-FR",
+  "currency": "TND",
+  "freeShippingThreshold": 150,
+  "logo": {
+    "text": "GRITSTREET",
+    "image": "/brands/gritstreet/logo.svg?v=mw9wt7vv",
+    "aspectRatio": 10.1039,
+    "mark": {
+      "image": "/brands/gritstreet/mark.svg?v=mw9wtgtm",
+      "aspectRatio": 1.8538
+    }
+  },
+  "colors": {
+    "background": "#F7F7F5",
+    "surface": "#E9E9E6",
+    "ink": "#111111",
+    "muted": "#6B6B6B",
+    "accent": "#2F4BFF",
+    "onInk": "#F7F7F5"
+  },
+  "typography": {
+    "display": "bebas-neue",
+    "body": "inter-tight",
+    "mono": "dm-mono",
+    "displayStretch": "100%",
+    "displayWeight": 400
+  },
+  "nav": [
+    {
+      "label": "Collection",
+      "href": "#collection"
+    },
+    {
+      "label": "Manifesto",
+      "href": "#manifesto"
+    },
+    {
+      "label": "Categories",
+      "href": "#categories"
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": "Shop",
+        "links": [
+          {
+            "label": "Collection",
+            "href": "#collection"
+          },
+          {
+            "label": "Categories",
+            "href": "#categories"
+          }
+        ]
+      },
+      {
+        "title": "Help",
+        "links": [
+          {
+            "label": "Shipping",
+            "href": "#"
+          },
+          {
+            "label": "Returns",
+            "href": "#"
+          },
+          {
+            "label": "Contact",
+            "href": "#"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "ogImage": "/brands/gritstreet/og.jpg?v=mw9wqumv"
+  },
+  "favicon": "/brands/gritstreet/icon.svg?v=mw9wtgtm"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "spider-man-tee",
+    "name": "SPIDER-MAN TEE",
+    "category": "T-shirt",
+    "price": 60,
+    "description": "GET A SLEEK PREMIUM FEEL THIS SUMMER WEARING OUR NEW SPIDERMAN T-SHIRT. THIS TEE COMES IN AN OVERSIZED FIT AND COMFY ORGANIC COTTON.",
+    "details": [
+      "ORGANIC COTTON",
+      "PREMIUM FEEL",
+      "OVERSIZED FIT"
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "name": "Black",
+        "swatch": "#18171c",
+        "sizes": [
+          {
+            "label": "XS",
+            "available": true
+          },
+          {
+            "label": "S",
+            "available": true
+          },
+          {
+            "label": "M",
+            "available": true
+          },
+          {
+            "label": "L",
+            "available": true
+          },
+          {
+            "label": "XL",
+            "available": true
+          },
+          {
+            "label": "XXL",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/gritstreet/products/spider-man-tee-black-front.png?v=mwdxwo5b",
+          "back": "/brands/gritstreet/products/spider-man-tee-black-back.png?v=mwdxwo5b"
+        }
+      }
+    ],
+    "badge": "New"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "tagline": "BE STOIC, DRESS WITH CONFIDENCE & PURPOSE.",
+  "season": "LIMITED DROPS",
+  "location": "TUNISIA",
+  "ticker": [
+    "DRESS WITH CONFIDENCE & PURPOSE",
+    "BE STOIC",
+    "Small runs, made to last"
+  ],
+  "manifesto": {
+    "label": "Manifesto",
+    "text": "GRITSTREET is stoic by design. Limited drops, heavyweight cotton, and clothes made to be worn with confidence and purpose, long after the season ends."
+  },
+  "newsletter": {
+    "title": "Join the list",
+    "text": "First access to every drop. No noise, just the pieces."
+  },
+  "socials": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/grittstreet/?hl=fr"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/Gritsttreet"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:gritstreet08@gmail.com"
+    },
+    {
+      "label": "Phone number",
+      "href": "tel:47 005 820"
+    }
+  ]
+}
