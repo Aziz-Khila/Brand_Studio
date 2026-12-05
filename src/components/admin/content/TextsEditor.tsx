@@ -139,7 +139,7 @@ export function TextsEditor() {
         </button>
       </Section>
 
-      <Section title="Newsletter" description="The sign-up block at the top of the footer.">
+      <Section title="Footer message" description="The block at the top of the footer. A WhatsApp button appears under it when the brand has a number.">
         <div className="grid gap-4 md:grid-cols-[1fr_2fr]">
           <Field label="Title">
             <input

@@ -49,8 +49,8 @@ export const starterContent = (name: string): BrandContent => ({
     text: `${name} starts with the cloth. Every piece is cut in small runs, finished by hand and made to outlast the season it was released in.`,
   },
   newsletter: {
-    title: "Join the list",
-    text: "First access to every drop. No noise, just the pieces.",
+    title: "Talk to us",
+    text: "Questions about a size or an order? Send us a message.",
   },
   socials: [],
 });

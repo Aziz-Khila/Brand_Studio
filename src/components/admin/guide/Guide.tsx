@@ -73,7 +73,7 @@ const STEPS: Step[] = [
     title: "Write the texts",
     time: "5 min",
     where: { label: "Open Texts", href: "/admin/texts" },
-    points: [<>Tagline, season, city, the moving bar messages, the manifesto and the newsletter block. Save.</>],
+    points: [<>Tagline, season, city, the moving bar messages, the manifesto and the footer message. Save.</>],
   },
   {
     title: "Add social links",

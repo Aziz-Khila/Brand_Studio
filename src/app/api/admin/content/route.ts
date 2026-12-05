@@ -35,8 +35,8 @@ function merge(current: BrandContent, patch: Record<string, unknown>): BrandCont
   if ("newsletter" in patch) {
     const newsletter = (patch.newsletter ?? {}) as Record<string, unknown>;
     next.newsletter = {
-      title: text(newsletter.title, "The newsletter title", 40),
-      text: text(newsletter.text, "The newsletter text", 160),
+      title: text(newsletter.title, "The footer title", 40),
+      text: text(newsletter.text, "The footer text", 160),
     };
   }
   if ("socials" in patch) {

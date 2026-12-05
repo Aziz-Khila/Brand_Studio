@@ -10,7 +10,7 @@ export const SECTIONS = [
   { label: "Collection", href: "#collection" },
   { label: "Manifesto", href: "#manifesto" },
   { label: "Categories", href: "#categories" },
-  { label: "Newsletter", href: "#footer" },
+  { label: "Contact", href: "#footer" },
 ];
 
 /** Editable list of name + address rows with reorder and remove. */
