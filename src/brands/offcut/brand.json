@@ -2,8 +2,8 @@
   "id": "offcut",
   "name": "OFFCUT",
   "description": "MADE TO BE WORN AGAIN AND AGAIN.",
-  "locale": "en-GB",
-  "currency": "EUR",
+  "locale": "fr-TN",
+  "currency": "TND",
   "logo": {
     "text": "OFFCUT",
     "image": "/brands/offcut/logo.svg?v=mw9vvjdy",
@@ -57,26 +57,13 @@
             "href": "#categories"
           }
         ]
-      },
-      {
-        "title": "Help",
-        "links": [
-          {
-            "label": "Shipping",
-            "href": "#"
-          },
-          {
-            "label": "Returns",
-            "href": "#"
-          },
-          {
-            "label": "Contact",
-            "href": "#"
-          }
-        ]
       }
     ]
   },
   "seo": {},
-  "freeShippingThreshold": 150
+  "freeShippingThreshold": 150,
+  "orders": {
+    "whatsapp": "21628863698",
+    "deliveryFee": 7
+  }
 }
