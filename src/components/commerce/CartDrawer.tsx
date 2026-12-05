@@ -7,6 +7,7 @@ import { useBrand, useFormatPrice } from "@/components/providers/BrandProvider";
 import { useStore } from "@/components/providers/StoreProvider";
 import { useEscape } from "@/hooks/useEscape";
 import { productImage } from "@/lib/productImage";
+import { OrderForm } from "./OrderForm";
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 
@@ -49,9 +50,11 @@ export function CartDrawer() {
 
 function CartContents({ onClose }: { onClose: () => void }) {
   const { lines, setQuantity, removeLine, subtotal, itemCount, getProduct } = useStore();
-  const [notice, setNotice] = useState(false);
+  const [ordering, setOrdering] = useState(false);
   const formatPrice = useFormatPrice();
-  const threshold = useBrand().freeShippingThreshold;
+  const { freeShippingThreshold: threshold, orders } = useBrand();
+  const whatsapp = orders?.whatsapp;
+  const delivery = threshold && subtotal >= threshold ? 0 : (orders?.deliveryFee ?? null);
   const remaining = threshold ? Math.max(0, threshold - subtotal) : 0;
 
   return (
@@ -65,6 +68,10 @@ function CartContents({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
+      {ordering && whatsapp && lines.length > 0 ? (
+        <OrderForm whatsapp={whatsapp} delivery={delivery} onBack={() => setOrdering(false)} />
+      ) : (
+        <>
       {threshold && lines.length > 0 && (
         <div className="px-5 pb-6 md:px-8">
           <p className="eyebrow mb-2.5">
@@ -161,28 +168,22 @@ function CartContents({ onClose }: { onClose: () => void }) {
             <span className="eyebrow">Subtotal</span>
             <span className="font-display text-[30px] tabular-nums">{formatPrice(subtotal)}</span>
           </div>
-          <p className="eyebrow mt-1 text-muted">Taxes and shipping calculated at checkout</p>
+          <p className="eyebrow mt-1 text-muted">
+            {delivery === null ? "Delivery confirmed by the seller" : delivery === 0 ? "Free delivery" : `Delivery ${formatPrice(delivery)}`}
+          </p>
           <button
             type="button"
-            onClick={() => setNotice(true)}
-            className="group relative mt-5 flex h-14 w-full items-center justify-center overflow-hidden bg-ink text-on-ink"
+            onClick={() => setOrdering(true)}
+            disabled={!whatsapp}
+            className="group relative mt-5 flex h-14 w-full items-center justify-center overflow-hidden bg-ink text-on-ink disabled:opacity-40"
           >
             <span className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-700 ease-expo group-hover:scale-x-100" />
-            <span className="eyebrow relative">Checkout</span>
+            <span className="eyebrow relative">Order on WhatsApp</span>
           </button>
-          <AnimatePresence>
-            {notice && (
-              <motion.p
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="eyebrow mt-3 text-center text-muted"
-              >
-                Checkout is not connected yet — payments arrive in the next phase.
-              </motion.p>
-            )}
-          </AnimatePresence>
+          {!whatsapp && <p className="eyebrow mt-3 text-center text-muted">Online ordering opens soon.</p>}
         </div>
+      )}
+        </>
       )}
     </>
   );

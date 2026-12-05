@@ -124,6 +124,13 @@ export type BrandConfig = {
   currency: string;
   /** Order subtotal (major unit) that unlocks free shipping. Omit to hide the progress bar. */
   freeShippingThreshold?: number;
+  /** Ordering by WhatsApp. Without a number the cart can't send orders. */
+  orders?: {
+    /** International format, digits only, e.g. "21620123456". */
+    whatsapp?: string;
+    /** Flat delivery price (major unit). Omit when the seller confirms it per order. */
+    deliveryFee?: number;
+  };
   logo: {
     /** Wordmark used when no image is provided. */
     text: string;

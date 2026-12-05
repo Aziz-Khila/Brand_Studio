@@ -12,6 +12,7 @@ const editable = (brand: BrandConfig) => ({
   locale: brand.locale,
   currency: brand.currency,
   freeShippingThreshold: brand.freeShippingThreshold ?? null,
+  orders: { whatsapp: brand.orders?.whatsapp ?? "", deliveryFee: brand.orders?.deliveryFee ?? null },
   logo: { text: brand.logo.text },
   colors: brand.colors,
   typography: brand.typography,

@@ -29,7 +29,8 @@ export function formatPrice(value: number, config: Pick<BrandConfig, "locale" | 
   return new Intl.NumberFormat(config.locale, {
     style: "currency",
     currency: config.currency,
-    maximumFractionDigits: value % 1 === 0 ? 0 : 2,
+    // Whole amounts drop the decimals; others use the currency's own (3 for the Tunisian dinar).
+    ...(value % 1 === 0 ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {}),
   }).format(value);
 }
 

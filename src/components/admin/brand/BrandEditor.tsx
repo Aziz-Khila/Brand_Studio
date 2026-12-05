@@ -283,7 +283,27 @@ export function BrandEditor() {
             </div>
           </Section>
 
-          <Section title="Store settings" description="How prices are shown, and when shipping becomes free.">
+          <Section title="Store settings" description="Where orders go, how prices are shown, and when delivery becomes free.">
+            <div className="mb-4 grid gap-4 md:grid-cols-2">
+              <Field label="WhatsApp number for orders" hint="e.g. +216 20 123 456. Leave empty to turn ordering off.">
+                <input
+                  type="tel"
+                  value={draft.orders?.whatsapp ?? ""}
+                  onChange={(e) => set("orders", { ...draft.orders, whatsapp: e.target.value })}
+                  className={`${inputClass} font-mono`}
+                />
+              </Field>
+              <Field label="Delivery price" hint="Leave empty to confirm it with each buyer.">
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={draft.orders?.deliveryFee ?? ""}
+                  onChange={(e) => set("orders", { ...draft.orders, deliveryFee: e.target.value === "" ? undefined : Number(e.target.value) })}
+                  className={inputClass}
+                />
+              </Field>
+            </div>
             <div className="grid gap-4 md:grid-cols-3">
               <Field label="Currency" hint="ISO code, e.g. EUR or TND.">
                 <input

@@ -4,6 +4,7 @@ import type { BrandConfig, BrandColors, FooterColumn, NavLink } from "@/brand/ty
 import { fontCatalog, isFontKey } from "@/brand/fontCatalog";
 import { loadBrand, saveBrand } from "@/brand/identity";
 import { adminEnabled, notFound } from "@/lib/admin/catalog";
+import { normalizeWhatsapp } from "@/lib/whatsapp";
 
 const bad = (error: string) => Response.json({ error }, { status: 400 });
 
@@ -61,6 +62,25 @@ function merge(current: BrandConfig, patch: Record<string, unknown>): BrandConfi
     else if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 100000) {
       throw new Error("The free-shipping threshold must be an amount (or empty to hide it).");
     } else next.freeShippingThreshold = Math.round(value * 100) / 100;
+  }
+
+  if ("orders" in patch) {
+    const orders = (patch.orders ?? {}) as Record<string, unknown>;
+    const nextOrders = { ...next.orders };
+    if ("whatsapp" in orders) {
+      const raw = text(orders.whatsapp, "The WhatsApp number", 30, false);
+      const number = raw ? normalizeWhatsapp(raw, next.currency) : "";
+      if (number === null) throw new Error("The WhatsApp number needs its country code, e.g. +216 20 123 456.");
+      nextOrders.whatsapp = number || undefined;
+    }
+    if ("deliveryFee" in orders) {
+      const fee = orders.deliveryFee;
+      if (fee === null || fee === "") delete nextOrders.deliveryFee;
+      else if (typeof fee !== "number" || !Number.isFinite(fee) || fee < 0 || fee > 100000) {
+        throw new Error("The delivery price must be an amount (or empty).");
+      } else nextOrders.deliveryFee = Math.round(fee * 1000) / 1000;
+    }
+    next.orders = JSON.parse(JSON.stringify(nextOrders));
   }
 
   if ("logo" in patch) {
