@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   images: {
     // Brand artwork and product photos. Any query string is allowed: saved photos carry a ?v= cache buster.
     localPatterns: [{ pathname: "/brands/**" }],
