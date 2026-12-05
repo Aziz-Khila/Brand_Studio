@@ -3,21 +3,32 @@
 import { useRef, useState } from "react";
 import { checkerStyle } from "./ui";
 
+/** Below this the cut-out is enlarged noticeably in the 1280×1520 product frame. */
+const MIN_LONG_SIDE = 1200;
+
 export function PhotoSlot({
   label,
   url,
   onFile,
   onClear,
   placeholder = "Drop a photo or click to browse",
+  footwear = false,
 }: {
   label: string;
   url: string | null;
   onFile: (file: File) => void;
   onClear: () => void;
   placeholder?: string;
+  /** Shoes are shot in landscape, clothing in portrait. */
+  footwear?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
+  /** Pixel size of the loaded photo, tagged with its url so a replaced photo never shows the old one. */
+  const [size, setSize] = useState<{ url: string; width: number; height: number } | null>(null);
+  const loaded = size && size.url === url ? size : null;
+  const small = loaded && Math.max(loaded.width, loaded.height) < MIN_LONG_SIDE;
+  const optimal = footwear ? "1600 × 1200 px (landscape 4:3)" : "1280 × 1600 px (portrait 4:5)";
 
   const pick = (files: FileList | null) => {
     const file = files?.[0];
@@ -54,11 +65,24 @@ export function PhotoSlot({
       >
         {url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt={label} className="absolute inset-0 h-full w-full object-contain" />
+          <img
+            src={url}
+            alt={label}
+            onLoad={(event) => setSize({ url, width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })}
+            className="absolute inset-0 h-full w-full object-contain"
+          />
         ) : (
-          <span className="px-6 text-center text-sm text-muted">{placeholder}</span>
+          <span className="px-6 text-center text-sm text-muted">
+            {placeholder}
+            <span className="mt-2 block text-xs">Best: {optimal}</span>
+          </span>
         )}
       </button>
+      {loaded && (
+        <p className={`mt-1.5 text-xs ${small ? "text-red-800" : "text-muted"}`}>
+          {loaded.width} × {loaded.height} px{small ? `: small, may look blurry. Best: ${optimal}` : " ✓"}
+        </p>
+      )}
       <input
         ref={input}
         type="file"

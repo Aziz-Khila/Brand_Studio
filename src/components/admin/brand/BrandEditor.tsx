@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { formatPrice } from "@/brand";
 import { fontCatalog, fontFamily, type FontKey, type FontRole } from "@/brand/fontCatalog";
 import type { BrandConfig, BrandContent, FooterColumn, Product } from "@/brand/types";
+import { cleanLogoPrompt, iconPrompt, logoPrompt, shareImagePrompt } from "@/lib/admin/brandPrompts";
+import { PromptCard } from "../PromptCard";
 import { Button, Field, Section, inputClass } from "../ui";
 import { ExportDialog } from "./ExportDialog";
 import { SaveBar } from "../content/SaveBar";
@@ -191,6 +193,32 @@ export function BrandEditor() {
                 </button>
               )}
             </div>
+            <ul className="mt-4 space-y-1 text-xs text-muted">
+              <li>
+                <b className="text-ink">Logo:</b> SVG, or a PNG at least 1200 px wide.
+              </li>
+              <li>
+                <b className="text-ink">Icon:</b> SVG, or a square PNG of 1024 × 1024 px.
+              </li>
+              <li>Dark on white or on transparency, max 15 MB.</li>
+            </ul>
+            <details className="mt-5">
+              <summary className="cursor-pointer text-sm font-semibold text-muted hover:text-ink">Prompts to prepare your logo and icon</summary>
+              <p className="mt-2 text-sm text-muted">
+                Attach your own logo in your image generator, compare the result with the original, then upload it above. A clean logo file can be
+                uploaded directly, without any prompt.
+              </p>
+              <div className="mt-3 grid gap-4 xl:grid-cols-2">
+                <PromptCard title="Clean up my logo" attach="your existing logo" text={cleanLogoPrompt(draft)} />
+                <PromptCard title="Icon from my logo" attach="your logo" text={iconPrompt(draft)} />
+              </div>
+              <details className="mt-4">
+                <summary className="cursor-pointer text-sm text-muted hover:text-ink">This brand has no logo yet</summary>
+                <div className="mt-3">
+                  <PromptCard title="Design a new logo" attach="nothing" text={logoPrompt(draft, content)} />
+                </div>
+              </details>
+            </details>
             {assets.error && <p className="mt-3 text-sm text-red-800">{assets.error}</p>}
           </Section>
 
@@ -449,8 +477,15 @@ export function BrandEditor() {
                   Remove
                 </button>
               )}
-              <span className="text-xs text-muted">Cropped to 1200 × 630.</span>
+              <span className="text-xs text-muted">Best: 1200 × 630 px. Other sizes are cropped.</span>
             </div>
+            <details className="mt-5">
+              <summary className="cursor-pointer text-sm font-semibold text-muted hover:text-ink">Prompt to generate a share image</summary>
+              <p className="mt-2 text-sm text-muted">Uses this brand&apos;s colors, name and display font.</p>
+              <div className="mt-3">
+                <PromptCard title="Share image" attach="your logo and one or two product photos (optional)" text={shareImagePrompt(draft, content)} />
+              </div>
+            </details>
           </Section>
         </div>
 

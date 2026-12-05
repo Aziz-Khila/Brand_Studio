@@ -146,12 +146,14 @@ export function PhotoPipeline({
       >
         <div className="grid gap-6 md:grid-cols-[1fr_1fr_1.1fr]">
           <PhotoSlot
+            footwear={footwear}
             label={views.Front}
             url={originals.front?.url ?? null}
             onFile={(file) => setPhoto("originals", "front", file)}
             onClear={() => setPhoto("originals", "front", null)}
           />
           <PhotoSlot
+            footwear={footwear}
             label={views.Back}
             url={originals.back?.url ?? null}
             onFile={(file) => setPhoto("originals", "back", file)}
@@ -298,6 +300,7 @@ export function PhotoPipeline({
       >
         <div className="grid gap-6 md:grid-cols-[1fr_1fr_1.1fr]">
           <PhotoSlot
+            footwear={footwear}
             label={`Edited ${views.front}`}
             url={edited.front?.url ?? null}
             onFile={(file) => setPhoto("edited", "front", file)}
@@ -305,6 +308,7 @@ export function PhotoPipeline({
             placeholder={originals.front ? `Optional — the original ${views.front} is used if empty` : undefined}
           />
           <PhotoSlot
+            footwear={footwear}
             label={`Edited ${views.back}`}
             url={edited.back?.url ?? null}
             onFile={(file) => setPhoto("edited", "back", file)}
