@@ -10,3 +10,6 @@ npm-debug.log*
 
 # Studio-only: which brand the local admin is editing
 src/brands/studio.json
+
+# Studio-only: Cloudflare keys for free AI photo edits
+.studio/
