@@ -579,17 +579,58 @@ function looksHooded({ data, width, box }) {
   return rowWidth(sampleY) < boxWidth * 0.42;
 }
 
-const images = [await cutOut(front), await cutOut(back)];
+/**
+ * AI editors often return the two sides at different resolutions or aspect ratios, so their pixel
+ * positions can't be compared. Both garments are cut to their own bounds, the back is scaled to the
+ * front's garment size and they are placed on a shared canvas: centred, with the tops aligned
+ * (footwear: same length, soles aligned).
+ */
+async function matchSizes([first, second], footwear) {
+  const sizeOf = ({ box }) => ({ w: box.right - box.left + 1, h: box.bottom - box.top + 1 });
+  const a = sizeOf(first);
+  const b = sizeOf(second);
+  const factor = footwear ? a.w / b.w : a.h / b.h;
+  // Work at the larger of the two resolutions so neither side loses detail.
+  const up = Math.max(1, 1 / factor);
+  const sizes = [
+    { w: Math.round(a.w * up), h: Math.round(a.h * up) },
+    { w: Math.round(b.w * factor * up), h: Math.round(b.h * factor * up) },
+  ];
+  const width = Math.max(sizes[0].w, sizes[1].w);
+  const height = Math.max(sizes[0].h, sizes[1].h);
 
-if (images[0].width !== images[1].width || images[0].height !== images[1].height) {
-  console.warn("Front and back photos have different sizes; alignment may be off.");
+  return Promise.all(
+    [first, second].map(async (img, index) => {
+      const { w, h } = sizes[index];
+      const own = sizeOf(img);
+      const garment = await sharp(img.data, { raw: { width: img.width, height: img.height, channels: 4 } })
+        .extract({ left: img.box.left, top: img.box.top, width: own.w, height: own.h })
+        .resize(w, h, { fit: "fill", kernel: "lanczos3" })
+        .png()
+        .toBuffer();
+      const left = Math.round((width - w) / 2);
+      const top = footwear ? height - h : 0;
+      const data = await sharp({ create: { width, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+        .composite([{ input: garment, left, top }])
+        .raw()
+        .toBuffer();
+      return { data, width, height, box: { left, top, right: left + w - 1, bottom: top + h - 1 } };
+    }),
+  );
 }
+
+let images = [await cutOut(front), await cutOut(back)];
 
 for (const [index, img] of images.entries()) {
   const { box: b, width, height } = img;
   if (b.left <= 1 || b.top <= 1 || b.right >= width - 2 || b.bottom >= height - 2) {
     console.warn(`The ${index ? "back" : "front"} garment touches the photo edge; it may be cropped in the original.`);
   }
+}
+
+if (images[0].width !== images[1].width || images[0].height !== images[1].height) {
+  console.log("Front and back have different sizes: matched them automatically.");
+  images = await matchSizes(images, flags.includes("--footwear"));
 }
 
 // Footwear is wide and low: same width cap, but it stands on a ground line just above the
