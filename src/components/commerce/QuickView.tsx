@@ -230,7 +230,7 @@ function QuickViewPanel({ product }: { product: Product }) {
             </button>
             {brand.freeShippingThreshold && (
               <p className="eyebrow mt-3 text-muted">
-                Free shipping over {formatPrice(brand.freeShippingThreshold)} — 30 day returns
+                Free shipping over {formatPrice(brand.freeShippingThreshold)}
               </p>
             )}
           </motion.div>
