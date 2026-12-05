@@ -591,5 +591,104 @@
     ],
     "badge": "New",
     "kind": "footwear"
+  },
+  {
+    "id": "spider-man-tee",
+    "name": "Spider-Man Tee",
+    "category": "T-shirt",
+    "price": 45,
+    "description": "Oversized T-shirts 🇹🇳 PREMIIUM QUALITY",
+    "details": [
+      "Oversized",
+      "Premium",
+      "Comfy"
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "name": "Black",
+        "swatch": "#17161c",
+        "sizes": [
+          {
+            "label": "XS",
+            "available": true
+          },
+          {
+            "label": "S",
+            "available": true
+          },
+          {
+            "label": "M",
+            "available": true
+          },
+          {
+            "label": "L",
+            "available": true
+          },
+          {
+            "label": "XL",
+            "available": true
+          },
+          {
+            "label": "XXL",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/offcut/products/spider-man-tee-black-front.png?v=mx9qfwsk",
+          "back": "/brands/offcut/products/spider-man-tee-black-back.png?v=mx9qfwsk"
+        }
+      }
+    ],
+    "badge": "New"
+  },
+  {
+    "id": "aura-tee",
+    "name": "Aura Tee",
+    "category": "T-shirt",
+    "price": 45,
+    "description": "Aura Tee oversized",
+    "details": [
+      "Oversized",
+      "Comfy"
+    ],
+    "colors": [
+      {
+        "id": "black",
+        "name": "Black",
+        "swatch": "#131313",
+        "sizes": [
+          {
+            "label": "XS",
+            "available": true
+          },
+          {
+            "label": "S",
+            "available": true
+          },
+          {
+            "label": "M",
+            "available": true
+          },
+          {
+            "label": "L",
+            "available": true
+          },
+          {
+            "label": "XL",
+            "available": true
+          },
+          {
+            "label": "XXL",
+            "available": true
+          }
+        ],
+        "images": {
+          "front": "/brands/offcut/products/aura-tee-black-front.png?v=mx9qnlag",
+          "back": "/brands/offcut/products/aura-tee-black-back.png?v=mx9qnlag"
+        }
+      }
+    ],
+    "badge": "New"
   }
 ]
