@@ -42,6 +42,22 @@ function QuickViewPanel({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(null);
   const [attempts, setAttempts] = useState(0);
   const [added, setAdded] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  /** Phones get the share sheet (WhatsApp, Instagram…); computers copy the link. */
+  const share = async () => {
+    const url = `${window.location.origin}/p/${product.id}`;
+    try {
+      if (navigator.share && window.matchMedia("(pointer: coarse)").matches) await navigator.share({ title: product.name, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      }
+    } catch {
+      // Sharing was cancelled or isn't allowed.
+    }
+  };
 
   useEffect(() => {
     if (!added) return;
@@ -137,9 +153,14 @@ function QuickViewPanel({ product }: { product: Product }) {
             <span className="eyebrow text-muted">
               {product.category} — {color.name}
             </span>
-            <button type="button" autoFocus onClick={closeQuickView} className="eyebrow link-underline pb-0.5">
-              Close ✕
-            </button>
+            <span className="flex items-center gap-5">
+              <button type="button" onClick={share} className="eyebrow link-underline pb-0.5">
+                {copied ? "Link copied ✓" : "Share"}
+              </button>
+              <button type="button" autoFocus onClick={closeQuickView} className="eyebrow link-underline pb-0.5">
+                Close ✕
+              </button>
+            </span>
           </motion.div>
 
           <motion.h2 variants={item} className="font-display mt-8 text-[clamp(44px,5.2vw,84px)]">
